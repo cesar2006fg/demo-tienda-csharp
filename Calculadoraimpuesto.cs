@@ -2,20 +2,25 @@ using System;
 
 namespace TiendaEscolar
 {
-    // Código con Code Smells: lógica duplicada y "números mágicos" (0.16)
+    // Código limpio: Sin duplicidad y fácil de mantener
     public class CalculadoraImpuestos
     {
+        // Constante única: si la ley cambia el IVA, solo se edita esta línea
+        private const double TasaIva = 0.18;
+
+        private double CalcularIva(double precio)
+        {
+            return precio * TasaIva;
+        }
+
         public double CalcularTotalLibro(double precio)
         {
-            // Deuda técnica: El IVA del 16% está escrito directo en cada método
-            double impuesto = precio * 0.16;
-            return precio + impuesto;
+            return precio + CalcularIva(precio);
         }
 
         public double CalcularTotalCuaderno(double precio)
         {
-            double impuesto = precio * 0.16;
-            return precio + impuesto;
+            return precio + CalcularIva(precio);
         }
     }
 }
